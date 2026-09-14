@@ -10,6 +10,7 @@ tmp/
 .pytest_cache/
 *.pyc
 # Local/confidential project material and third-party templates (never publish)
+/.claude/settings.local.json
 /Proyecto/
 /journal/
 /publication/submission/

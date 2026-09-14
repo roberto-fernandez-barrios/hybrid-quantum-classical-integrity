@@ -1,16 +1,25 @@
-# Reproducing and verifying the published artifact
+# Reproducing and verifying archived release 1.3.9
 
-This guide covers release `1.3.9`, the documentation and presentation hygiene
-release, under concept DOI
-[10.5281/zenodo.22550852](https://doi.org/10.5281/zenodo.22550852); its
-version DOI is [10.5281/zenodo.22750616](https://doi.org/10.5281/zenodo.22750616).
-Its immutable predecessor is
-version `1.3.8`, DOI
-[10.5281/zenodo.22706167](https://doi.org/10.5281/zenodo.22706167). Version
-1.3.9 adds no evidence: it changes documentation and presentation only, and no
-previous evidence file is changed. The compact
-artifact can be verified without benchmark datasets. A full replay additionally
-requires the public CICIDS2017, UNSW-NB15, and ToN-IoT source files.
+This guide covers the immutable scientific artifact identified below. For exact
+reproduction, use the tag and version DOI together; `main` may contain later
+public-facing documentation and repository maintenance.
+
+| Release field | Authoritative value |
+|---|---|
+| Version | `1.3.9` |
+| Immutable tag | `paper15-q1-v1.3.9` |
+| Version DOI | [10.5281/zenodo.22750616](https://doi.org/10.5281/zenodo.22750616) |
+| Concept DOI / version history | [10.5281/zenodo.22550852](https://doi.org/10.5281/zenodo.22550852) |
+| Immutable predecessor | `1.3.8` / [10.5281/zenodo.22706167](https://doi.org/10.5281/zenodo.22706167) |
+| Tests collected | 497 |
+| Evidence manifests | 11 |
+| Manifested outputs | 115 |
+| Files in `ARTIFACT_MANIFEST.sha256` | 275 |
+
+Version 1.3.9 is a documentation and presentation hygiene release. It adds no
+evidence and changes no previous evidence file. The compact artifact can be
+verified without benchmark datasets. A full replay additionally requires the
+public CICIDS2017, UNSW-NB15, and ToN-IoT source files.
 
 Run commands from the repository root. PowerShell examples use `$PY`; POSIX
 examples use `PY`. The authoritative release counts, page totals, PDF hashes,
@@ -235,9 +244,9 @@ version.
 
 A successful verification has the following invariants:
 
-- the complete test suite passes; its collected count is recorded in
-  `publication/RELEASE_STATUS.md`;
-- eleven evidence manifests and all manifested outputs verify;
+- all 497 collected tests pass;
+- 11 evidence manifests and all 115 manifested outputs verify;
+- all 275 files in `ARTIFACT_MANIFEST.sha256` verify;
 - Gate 1 contains 1,440 label-path rows; the expansion contains 3,600;
 - the policy evidence contains 7,008 material observations over five regimes
   and four policies;
