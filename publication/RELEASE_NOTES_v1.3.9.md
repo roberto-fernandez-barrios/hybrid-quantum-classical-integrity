@@ -1,7 +1,7 @@
 # Version 1.3.9 — documentation and presentation hygiene release
 
-Concept DOI: 10.5281/zenodo.22550852. Version DOI: recorded in
-`publication/DOI_STATUS.md` at publication. Immutable predecessor: v1.3.8,
+Version DOI: 10.5281/zenodo.22750616. Concept DOI:
+10.5281/zenodo.22550852. Immutable predecessor: v1.3.8,
 DOI 10.5281/zenodo.22706167, tag `paper15-q1-v1.3.8`.
 
 Version 1.3.9 is a documentation and presentation hygiene release. It removes stale current-state numbers from reader-facing documentation, corrects one unused generated macro inconsistency, clarifies Gate-A and P3 wording, expands ATHENA HSaaS terminology, and aligns presentation with the already published v1.3.8 evidence. No scientific observation, theorem, dataset, model, attack, calibration result, policy result, quantum result, or previous evidence file is changed.

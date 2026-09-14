@@ -13,9 +13,9 @@ Every document that quotes a count cites this file.
 | Tests collected (`pytest --collect-only`) | 497 |
 | Main article pages | 12 |
 | Supplement pages | 20 |
-| Main PDF SHA-256 | `2b75f3ac2d50a4edc680fb615fd9219e04da1f3aacae26e0b422a670208bd93b` |
-| Supplement PDF SHA-256 | `f6466c8e2ce37c7c35f45a8481ea7573ae4a9ee3affae4159d20697b80ce7d75` |
-| Version DOI (`CITATION.cff`) | not yet reserved (CITATION.cff carries the concept DOI) |
+| Main PDF SHA-256 | `65b8abf1845c9d1a24c996fe4199bf50348baa63b62d6333ee44719f6f926b6d` |
+| Supplement PDF SHA-256 | `23c2458ee200f1a95a71d797f489bb1a29725fb17ef2689c62a0393368b5e981` |
+| Version DOI (`CITATION.cff`) | 10.5281/zenodo.22750616 |
 | Concept DOI | 10.5281/zenodo.22550852 |
 
 ## Historical v1.3.2/v1.3.6 quantities

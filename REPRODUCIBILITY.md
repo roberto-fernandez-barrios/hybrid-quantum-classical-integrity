@@ -3,7 +3,7 @@
 This guide covers release `1.3.9`, the documentation and presentation hygiene
 release, under concept DOI
 [10.5281/zenodo.22550852](https://doi.org/10.5281/zenodo.22550852); its
-version DOI is recorded in `publication/DOI_STATUS.md` at publication.
+version DOI is [10.5281/zenodo.22750616](https://doi.org/10.5281/zenodo.22750616).
 Its immutable predecessor is
 version `1.3.8`, DOI
 [10.5281/zenodo.22706167](https://doi.org/10.5281/zenodo.22706167). Version

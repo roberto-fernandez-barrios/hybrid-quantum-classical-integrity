@@ -60,7 +60,7 @@ needed for quick verification or full replay from public benchmark datasets.
 |---|---|
 | Paper | [PDF](output/pdf/paper15_tdsc_submission.pdf) |
 | Supplement | [PDF](output/pdf/paper15_tdsc_supplement.pdf) |
-| Current release | [Version 1.3.9](https://doi.org/10.5281/zenodo.22550852) (version DOI recorded in `publication/DOI_STATUS.md` at publication) |
+| Current release | [Version 1.3.9](https://doi.org/10.5281/zenodo.22750616) |
 | Immutable predecessor | [Zenodo version 1.3.8](https://doi.org/10.5281/zenodo.22706167) |
 | Version history | [Zenodo concept record](https://doi.org/10.5281/zenodo.22550852) |
 | Immutable release tag | `paper15-q1-v1.3.9` |
@@ -140,7 +140,7 @@ measurements from a QPU or calibrated backend.
 Citation metadata is provided in [CITATION.cff](CITATION.cff).
 
 - Version: `1.3.9`
-- Version DOI: recorded in `publication/DOI_STATUS.md` at publication
+- Version DOI: [10.5281/zenodo.22750616](https://doi.org/10.5281/zenodo.22750616)
 - Immutable predecessor DOI: [10.5281/zenodo.22706167](https://doi.org/10.5281/zenodo.22706167)
 - Concept DOI: [10.5281/zenodo.22550852](https://doi.org/10.5281/zenodo.22550852)
 

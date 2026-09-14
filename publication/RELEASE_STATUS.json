@@ -8,8 +8,8 @@
   "tests_collected": 497,
   "main_pages": 12,
   "supplement_pages": 20,
-  "main_pdf_sha256": "2b75f3ac2d50a4edc680fb615fd9219e04da1f3aacae26e0b422a670208bd93b",
-  "supplement_pdf_sha256": "f6466c8e2ce37c7c35f45a8481ea7573ae4a9ee3affae4159d20697b80ce7d75",
+  "main_pdf_sha256": "65b8abf1845c9d1a24c996fe4199bf50348baa63b62d6333ee44719f6f926b6d",
+  "supplement_pdf_sha256": "23c2458ee200f1a95a71d797f489bb1a29725fb17ef2689c62a0393368b5e981",
   "primary_counts": {
     "gate1_label_rows": 1440,
     "gate1_positive_impact": 1276,
@@ -56,7 +56,7 @@
     "current_v137_v138_net_additional": 41,
     "current_v137_v138_net_additional_basis_points": 342
   },
-  "version_doi": "",
+  "version_doi": "10.5281/zenodo.22750616",
   "concept_doi": "10.5281/zenodo.22550852",
-  "version_doi_state": "not yet reserved (CITATION.cff carries the concept DOI)"
+  "version_doi_state": "version DOI recorded in CITATION.cff"
 }

@@ -1,4 +1,4 @@
-# DOI and release status — v1.3.9 (prepared; DOI not yet reserved)
+# DOI and release status — v1.3.9 (version DOI 10.5281/zenodo.22750616 reserved; publication in progress)
 
 - Version: `1.3.9` (documentation and presentation hygiene release)
 - Status: **version 1.3.9 prepared**; the version DOI is reserved and inserted by
