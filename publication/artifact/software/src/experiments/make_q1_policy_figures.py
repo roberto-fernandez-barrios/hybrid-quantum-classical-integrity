@@ -1,7 +1,7 @@
 """Figure for the Paper 1.5 policy gates (artifact 1.3.0).
 
 Panel (a): decision-level false-alarm rate of the uncalibrated union rule, of
-the superseded asymmetric 1.2.0 family rule and of the adopted conformal
+the superseded asymmetric family rule and of the adopted conformal
 family rule per information regime, with the range of the eight
 per-environment cluster means, the nominal level and the exact level of the
 conformal rule. Panel (b): the materially-altered-report-served /
@@ -56,7 +56,7 @@ POLICY_STYLE = {
     "family_calibrated": ("P2 conformal-rule (risk-tolerant)", BLUE, "o"),
     "family_calibrated_strict": ("P3 sensor-coverage-complete", GREEN, "D"),
 }
-RULE_STYLE = (("union", ORANGE, "Union (1.1.0)"), ("family_v12", BLUE_LIGHT, "Family 1.2.0"), ("family", BLUE, "Conformal (adopted)"))
+RULE_STYLE = (("union", ORANGE, "Union (uncalibrated)"), ("family_v12", BLUE_LIGHT, "Asymmetric (superseded)"), ("family", BLUE, "Conformal (adopted)"))
 
 
 def _sha256(path: Path) -> str:
@@ -126,7 +126,7 @@ def _draw(a: pd.DataFrame, b: pd.DataFrame, paths: list[Path]) -> None:
     ax.set_title("(a) Executed false actions", fontsize=7.6, color=INK, loc="left")
     # Short entries keep the legend inside the left half, clear of the tallest labels.
     ax.legend(fontsize=5.2, frameon=False, loc="upper left", handlelength=1.2, handletextpad=0.5, borderaxespad=0.3, labelspacing=0.35)
-    ax.text(0.0, -0.20, "Bars: pooled rate; whiskers: range of the eight per-environment cluster\nmeans. Dashed: nominal 0.05; the 1.2.0 rule is superseded; conformal\nexact level 10/201 = 0.0498.", transform=ax.transAxes, fontsize=5.6, color=INK_SECONDARY, va="top")
+    ax.text(0.0, -0.20, "Bars: pooled rate; whiskers: range of the eight per-environment cluster\nmeans. Dashed: nominal 0.05; the asymmetric rule is superseded; conformal\nexact level 10/201 = 0.0498.", transform=ax.transAxes, fontsize=5.6, color=INK_SECONDARY, va="top")
 
     axb = fig.add_subplot(grid[0, 1])
     for policy, (label, color, marker) in POLICY_STYLE.items():

@@ -1,4 +1,4 @@
-# Supplementary material README (release 1.3.8; evidence unchanged)
+# Supplementary material README (release 1.3.9; evidence unchanged)
 
 ## Description
 

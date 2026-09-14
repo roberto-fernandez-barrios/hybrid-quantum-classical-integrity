@@ -2,7 +2,7 @@
 
 This directory contains the publication sources for *Observational
 Indistinguishability and Integrity Blind Regions in Hybrid Quantum-Classical
-Workflows*, version `1.3.8`.
+Workflows*, version `1.3.9`.
 
 ## Contents
 
@@ -15,6 +15,9 @@ Workflows*, version `1.3.8`.
   supporting the compact authenticated-representation clarification.
 - `reference_audit_v1.3.6.csv` — the closed 2026 primary-source audit for the
   two added references and one verified-but-peripheral work.
+- `reference_audit_v1.3.7.csv` — companion-manuscript status verification.
+- `reference_audit_v1.3.9.csv` — targeted re-verification (2026-09-14) of the
+  two entries whose editorial metadata could change after the v1.3.6 audit.
 - `figures/` — vector figures used by the article and supplement.
 - `tables/` — generated LaTeX tables and number macros derived from manifested
   evidence.

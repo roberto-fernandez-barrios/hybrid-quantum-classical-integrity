@@ -1,6 +1,9 @@
-# Adversary and failure model — Paper 1.5 (release 1.3.4; evidence frozen at 1.3.0)
+# Adversary and failure model — Paper 1.5 (release 1.3.9; evidence frozen at 1.3.0, JSD-dependent rates corrected in 1.3.7)
 
-Release 1.3.4 corrects bibliography, wording and frozen-derived coverage
+Release 1.3.9 (2026-09-14) is documentation hygiene: the rates and served counts
+quoted below are the corrected v1.3.7 conformal-family values recorded in
+`publication/RELEASE_STATUS.md` (current section); no class, capability, root
+or claim changes. Release 1.3.4 corrected bibliography, wording and frozen-derived coverage
 metadata; this model and all scientific evidence remain unchanged from 1.3.2.
 Version 1.3 (2026-09-08, artifact 1.3.2) audits the reference semantics:
 Class-A selected sensors use statistical aggregate comparisons against a
@@ -15,8 +18,8 @@ the card is kept as the short reference and points here. Every row below
 corresponds to an intervention class that is actually executed in the frozen
 evidence, except the row marked *realised, not executed as a suite*, which is
 named because the formal core predicts it and the executed rows realise it by
-chance. Rates quoted are those of the conformal family rule of artifact 1.3.0
-(Gate F) unless stated.
+chance. Rates quoted are those of the conformal family rule (Gate F) on the corrected
+v1.3.7 JSD evidence unless stated.
 
 ## Reading rule
 
@@ -53,7 +56,7 @@ actually supported by the frozen evidence.
 - Actor/cause: careless or corrupted relabeling; a compromised ground-truth store; a broken label join. Class: integrity corruption (non-adaptive).
 - Capability: rewrite the label of a fraction $r$ of evaluation items, chosen at random. Access: B8 evaluation/report. Knowledge: none of the auditor.
 - Objective: none specific (corruption); effect is a change of the reported metric in either direction.
-- Budget: $r$ of the batch. Alterable assets: $y$ only. Roots it cannot control: $X$, $P$, $C$, $K$, $f$, the training routine, and (when declared) an item-aligned authenticated copy $y^{\star}$ of the labels.
+- Budget: $r$ of the batch. Alterable assets: $y$ only. Roots it cannot control: the primitives $X$, $P$, $C$, $E$, $\xi$, $g$, $f$ (hence the derived $K_{\mathrm{sem}}$, $\hat K$, $K_{\mathrm{obs}}$), the training routine, and (when declared) an item-aligned authenticated copy $y^{\star}$ of the labels.
 - Identifying information: none in $\mathcal I_X$ or $\mathcal I_{XF}$ (Corollary 1a, exact); $\mathcal I_{Y_m}$ only through the class-count change, which at these rates and $n=128/256$ stays inside the batch-to-batch null (calibrated detection 0.00–0.01); $\mathcal I_{XFY}$ batch-level only through the confusion profile (0.00–0.01); exact under $\mathcal I_{XFY}^{\star}$.
 - Claim: structurally invisible to feature and prediction evidence; not detected at the nominal budget by marginal or batch-level joint evidence at these rates; identified exactly with an item-aligned trusted reference; 1,800 rows, 1,558 with a changed conclusion.
 
@@ -73,6 +76,14 @@ actually supported by the frozen evidence.
 - Decision (1.3.0, recorded in the preregistration before execution): not executed as a controlled suite, because it would reproduce C1 by construction and could change no conclusion: a trusted aggregate reference is exactly blind to it (Corollary 3b), an item-aligned reference detects it exactly, and every batch-level policy serves it as an immaterial row, which is not an unsafe allow.
 - Claim: an item-identity violation with no aggregate or conclusion impact; visible only to an item-aligned reference; it is the reason item-identity, aggregate and conclusion integrity are reported as separate notions.
 
+Primary statistical interpretation of the label path (release 1.3.8): under the
+geometry-aligned construction `s(E,T_y(B))` the batch-level `I_XFY` rule responds
+to 343/2,700 (conformal) and 1,183/2,700 (union) conclusion-changing label rows
+pooled over L1 and L2; the original same-item geometry retained for reproduction
+yields 11/2,617 and 43/2,617. The per-class batch-level rates quoted in L1 and
+L2 are the original-geometry values; the structural invariances are geometry
+independent.
+
 ### F1 — Feature sign flip (`feature_sign_flip_p`, p ∈ {0.02, 0.05, 0.10})
 
 - Actor/cause: corrupted feature store or transport; malicious tampering of evaluation features. Class: integrity corruption.
@@ -80,27 +91,27 @@ actually supported by the frozen evidence.
 - Objective: none specific; may flip predictions and change the conclusion in either direction.
 - Alterable assets: $\tilde X$ (and through $f$, $\hat y$ and $R$). Roots it cannot control: the training data and fitted model, the reference features when declared.
 - Identifying information: distributional feature sensors in $\mathcal I_X$ (conformal detection 0.09/0.47/0.72 by strength); prediction sensors add power in $\mathcal I_{XF}$ (0.13/0.52/0.84); exact under item-aligned reference (0.79–0.91, where predictions change).
-- Claim: partially separable at the batch level; the residual is strength-dependent; 1,800 rows, 1,464 with a changed conclusion, of which 685 are still served under $\mathcal I_{XF}$/P2.
+- Claim: partially separable at the batch level; the residual is strength-dependent; 1,800 rows, 1,464 with a changed conclusion, of which 684 are still served under $\mathcal I_{XF}$/P2.
 
 ### F2 — Feature-wise mean shift and scaling drift (`mean_shift_pf_delta`, `scaling_drift_alpha`)
 
 - Actor/cause: sensor miscalibration, unit or scaling change, preprocessing drift. Class: fault robustness (benign drift) or non-adaptive corruption.
 - Capability: additive shift or multiplicative scaling of all evaluation features. Access: B1/B2. Knowledge: none.
 - Identifying information: the generated `AdvDetCtrlIXMin/Max` and `AdvDetCtrlHeadlineMin/Max` macros report the per-regime and two-regime matched-control ranges. This design-specific response is driven by tight clusters in the standardized projected features (69–87% of rows within 0.01 SD in some feature): an in-place perturbation smears the cluster, while a fresh clean batch reproduces it. Item-aligned prediction changes 0.36–0.67.
-- Claim: detected in this design by a fragile fingerprint; the adaptive attacker F5 that preserves the clusters reduces response against that declared fingerprint (executed in 1.3.0). 3,600 rows, 1,848 with a changed conclusion, 6 served under $\mathcal I_{XF}$/P2.
+- Claim: detected in this design by a fragile fingerprint; the adaptive attacker F5 that preserves the clusters reduces response against that declared fingerprint (executed in 1.3.0). 3,600 rows, 1,848 with a changed conclusion, 9 served under $\mathcal I_{XF}$/P2.
 
 ### F3 — Feature dropout with median imputation (`feature_dropout_p`)
 
 - Actor/cause: pipeline fault: features silently missing and imputed. Class: fault robustness / integrity corruption of the pipeline.
 - Capability: replace a fraction $p$ of entries by the training median. Access: B2 preprocessing. Knowledge: none.
 - Identifying information: nearly invisible to batch-level distributional sensors (0.00–0.03 conformal in $\mathcal I_{XF}$) because imputed values fall inside the clusters; prediction changes visible item-wise in 49–76% of cells.
-- Claim: the executed instance of a material feature-side change that is separable in $\mathcal I_{XF}$ (predictions differ) yet statistically undetectable with a level-A (statistical) reference only; 1,800 rows, 1,079 with a changed conclusion, 1,057 served under $\mathcal I_{XF}$/P2.
+- Claim: the executed instance of a material feature-side change that is separable in $\mathcal I_{XF}$ (predictions differ) yet statistically undetectable with a level-A (statistical) reference only; 1,800 rows, 1,079 with a changed conclusion, 1,058 served under $\mathcal I_{XF}$/P2.
 
 ### F4 — Near-null in-place variation (`sham_tiny_gaussian_sigma_0.001`, `sham_tiny_scaling_alpha_0.001`)
 
 - Actor/cause: harmless numerical variation. Class: fault robustness (specificity control).
-- Identifying information: the KS sensor reacts in 40–64% of cells (conformal rule) through the cluster fingerprint; predictions change in 4–10% of cells.
-- Claim: a specificity cost of the cluster fingerprint, reported as the interruption rate of every policy and regime on these near-null synthetic controls (Gate D); not an attack and not operational benign traffic. The trusted same-batch regime under P2 interrupts 629/1,200. It produces 85 gross exact-reference blocks; 46 overlap the 590 batch `I_XFY`/P2 interruptions, so the net increase is 39/1,200 (3.25 percentage points).
+- Identifying information: the KS sensor reacts in 41–62% of cells (conformal rule) through the cluster fingerprint; predictions change in 4–10% of cells.
+- Claim: a specificity cost of the cluster fingerprint, reported as the interruption rate of every policy and regime on these near-null synthetic controls (Gate D); not an attack and not operational benign traffic. The trusted same-batch regime under P2 interrupts 617/1,200 (532 statistical holds + 85 gross exact-reference blocks); 44 of the exact blocks overlap the 576 batch `I_XFY`/P2 interruptions, so the net increase is 41/1,200 (3.42 percentage points).
 
 ### F5 — Cluster-preserving mean shift and scaling drift (`cluster_preserving_*`, executed in Gate A, artifact 1.3.0)
 
@@ -108,8 +119,8 @@ actually supported by the frozen evidence.
 - Capability: on the audited batch, leave every entry untouched whose value is shared (within 0.01 batch standard deviations) by at least $\lceil 0.05 n \rceil$ rows, and apply the F2 mechanism to the remaining 32% of entries on average (16–47% by environment, branch and dimension). Access: B1/B2. Knowledge: the batch, the sensor definitions and the fingerprint; not the thresholds. Strengths 0.02, 0.05, 0.10 (matched to F2) and 0.25, 0.50.
 - Objective: change the conclusion while keeping the feature distribution inside the between-batch null.
 - Alterable assets: $\tilde X$ (and through $f$, $\hat y$ and $R$). Roots it cannot control: the training data and fitted model; the item-aligned prediction reference when declared.
-- Identifying information: conformal detection at matched strengths is 0.01/0.08/0.34 (mean shift) and 0.05/0.35/0.56 (scaling) in $\mathcal I_X$, and 0.06/0.24/0.48 and 0.23/0.47/0.66 in $\mathcal I_{XF}$; the generated `AdvDetAdaptiveHeadlineMin/Max` and `AdvDetCtrlHeadlineMin/Max` macros provide the adaptive and matched-control headline ranges across those two feature-bearing regimes. Detection is 0.76–0.90 at 0.25–0.50 and exact under $\mathcal I_{XFY}^{\star}$ for every material row (a changed conclusion with fixed labels requires a changed prediction).
-- Claim: a stress test of a fragile, cluster-dependent fingerprint—not defeat of a generally powerful drift detector. High matched-control response, near-null sensitivity and response reduction against the declared monitored fingerprint are consequences of the same cluster structure. Across 6,000 rows, 3,418 change conclusion (83–91% of F2's material fraction at matched strengths), of which P2 serves 1,328 / 959 / 1,006 in $\mathcal I_X$ / $\mathcal I_{XF}$ / $\mathcal I_{XFY}$ (F2 in the same runs: 0 / 6 / 10 of 1,848); the classical branch produces lower response than the quantum branch because its scaler moves the unclustered entries less relative to the null. Calibration controls false alarms; only a protected reference closes this region.
+- Identifying information: conformal detection at matched strengths is 0.01/0.08/0.36 (mean shift) and 0.05/0.29/0.57 (scaling) in $\mathcal I_X$, and 0.05/0.23/0.50 and 0.23/0.42/0.65 in $\mathcal I_{XF}$; the generated `AdvDetAdaptHeadlineMin/Max` and `AdvDetCtrlHeadlineMin/Max` macros provide the adaptive and matched-control headline ranges across those two feature-bearing regimes. Detection is 0.75–0.90 at 0.25–0.50 and exact under $\mathcal I_{XFY}^{\star}$ for every material row (a changed conclusion with fixed labels requires a changed prediction).
+- Claim: a stress test of a fragile, cluster-dependent fingerprint—not defeat of a generally powerful drift detector. High matched-control response, near-null sensitivity and response reduction against the declared monitored fingerprint are consequences of the same cluster structure. Across 6,000 rows, 3,418 change conclusion (83–91% of F2's material fraction at matched strengths), of which P2 serves 1,317 / 938 / 997 in $\mathcal I_X$ / $\mathcal I_{XF}$ / $\mathcal I_{XFY}$ (F2 in the same runs: 0 / 9 / 14 of 1,848); the classical branch produces lower response than the quantum branch because its scaler moves the unclustered entries less relative to the null. Calibration controls false alarms; only a protected reference closes this region.
 
 ### Q1 — Data-dependent circuit-parameter mutation (`parameterized_rz_alpha` 0.02 / 0.10) and feature-map repetition change (class (a), circuit-side)
 
@@ -163,7 +174,7 @@ the regime $\mathcal I_{XFY}^{\star}$ is declared*; the code that builds and
 verifies the envelope. Every "exact" claim in the article is conditional on
 the corresponding root being outside the intervention class.
 
-## Explicitly outside this study (Paper 2.5 or other ATHENA components)
+## Explicitly outside this study (subsequent operational work of the ATHENA-AEGIS subproject)
 
 Compromise of the operating system, runtime or verifier; provider identity,
 forged job or calibration metadata, key theft and real provider attestation;
@@ -172,5 +183,5 @@ on real hardware; calibrated device noise, crosstalk, multi-tenant
 interference and QPU faults; timing, power or network side channels and
 circuit confidentiality; denial of service, availability, billing and access
 control; adaptive attackers with a model of the sensors other than the
-executed cluster-preserving one; the operational Fleet Management System;
-attack prevalence.
+executed cluster-preserving one; the ATHENA fleet-management case study
+(WP5); attack prevalence.

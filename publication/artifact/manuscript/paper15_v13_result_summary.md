@@ -1,3 +1,12 @@
+> **HISTORICAL / SUPERSEDED QUANTITIES (artifact 1.3.0 record).** Rates and counts
+> below are the frozen 1.3.0 values under the pre-correction JSD sensor (for
+> example 0.056 / 0.058 / 0.048 / 0.053; 629/1,200; 4,365; 4,390; 28–39 %). The
+> current corrected values (0.056 / 0.059 / 0.048 / 0.055; 617/1,200; 4,368;
+> 4,394; 27–39 %) are recorded in `publication/RELEASE_STATUS.md` and
+> `manuscript/v137_jsd_label_geometry_result_summary.md`. Structural results,
+> the label-path invariances and the exact trusted-reference results are
+> unchanged.
+
 # Paper 1.5 artifact 1.3.0 — result summary (amendment A2, regenerated Gates F and D, adversarial Gate A)
 
 Date: 2026-09-07  

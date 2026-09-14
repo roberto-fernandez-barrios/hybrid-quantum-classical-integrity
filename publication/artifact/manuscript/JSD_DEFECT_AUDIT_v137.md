@@ -1,3 +1,8 @@
+> **HISTORICAL (pre-correction audit).** This audit describes the v1.3.6-and-earlier
+> evidence before the JSD correction; quantities it names as at risk (for example
+> the 3.25 pp increment) were superseded by the corrected v1.3.7 values in
+> `publication/RELEASE_STATUS.md`.
+
 # JSD defect audit for v1.3.7
 
 This report was generated before changing the JSD implementation. It is an audit of immutable v1.3.6-and-earlier evidence, not corrected evidence.

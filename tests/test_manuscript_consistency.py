@@ -1,4 +1,4 @@
-"""Manuscript consistency gates (release 1.3.8).
+"""Manuscript consistency gates (release 1.3.9).
 
 These tests read the LaTeX sources, the generated macro file and the active
 documentation and fail closed on the editorial defects that the 1.3.1
@@ -290,7 +290,7 @@ class TestV138EditorialClosure:
         text = _read("publication/RELEASE_STATUS.md")
         status = json.loads(_read("publication/RELEASE_STATUS.json"))
         assert "## Historical v1.3.2/v1.3.6 quantities" in text
-        assert "## Current v1.3.7/v1.3.8 corrected quantities" in text
+        assert "## Current corrected quantities (v1.3.7 evidence; unchanged in v1.3.8 and v1.3.9)" in text
         counts = status["primary_counts"]
         assert (
             counts["current_v137_v138_gross_exact_blocks"],
@@ -321,12 +321,12 @@ class TestV138EditorialClosure:
         assert "executed rates are descriptive" in corpus or "executed false-action rates are descriptive" in corpus
 
     def test_no_stale_public_release_identity(self) -> None:
-        assert _read("VERSION").strip() == "1.3.8"
-        assert _read("publication/tdsc/VERSION").strip() == "1.3.8-tdsc"
-        assert 'version = "1.3.8"' in _read("pyproject.toml")
+        assert _read("VERSION").strip() == "1.3.9"
+        assert _read("publication/tdsc/VERSION").strip() == "1.3.9-tdsc"
+        assert 'version = "1.3.9"' in _read("pyproject.toml")
         readme = _read("README.md")
-        assert "Current release | [Version 1.3.8]" in readme
-        assert "Immutable predecessor | [Zenodo version 1.3.7]" in readme
+        assert "Current release | [Version 1.3.9]" in readme
+        assert "Immutable predecessor | [Zenodo version 1.3.8]" in readme
 
 
 class TestClaimWording:
@@ -626,12 +626,12 @@ class TestBibliographicIntegrity:
         assert "stronger here on QPU/hardware and runtime/provider evidence" in main
         assert "Our orthogonal contribution" in main
 
-    def test_release_identity_is_v138_with_immutable_v137_predecessor(self) -> None:
-        assert _read("VERSION").strip() == "1.3.8"
+    def test_release_identity_is_v139_with_immutable_v138_predecessor(self) -> None:
+        assert _read("VERSION").strip() == "1.3.9"
         citation = _read("CITATION.cff")
-        for value in ("1.3.8", "10.5281/zenodo.22550852"):
+        for value in ("1.3.9", "10.5281/zenodo.22550852"):
             assert value in citation
-        assert "10.5281/zenodo.22698329" in citation
+        assert "10.5281/zenodo.22706167" in citation
 
     def test_bibtex_has_no_duplicate_keys_or_dois(self) -> None:
         bib = _read("publication/tdsc/references.bib")

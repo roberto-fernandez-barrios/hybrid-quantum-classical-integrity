@@ -1,3 +1,8 @@
+> **HISTORICAL (v1.3.7 release report).** Release-specific record of the sensor
+> correction and label-geometry closure; the deltas below compare v1.3.6 with
+> v1.3.7. Current release status is `publication/RELEASE_STATUS.md` and
+> `publication/DOI_STATUS.md`.
+
 # Final report — v1.3.7
 
 ## A. JSD defect

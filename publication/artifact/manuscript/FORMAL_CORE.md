@@ -1,4 +1,4 @@
-# Formal core — observational indistinguishability and integrity blind regions (release 1.3.7; structural theory unchanged)
+# Formal core — observational indistinguishability and integrity blind regions (release 1.3.9; structural theory unchanged since 1.3.6)
 
 Release 1.3.6 corrected Proposition 4(i) to the pathwise equality supported by
 Lemma 1 and repairs the omitted $K_{\mathrm{obs}}$ dependency in the proof of
@@ -738,7 +738,8 @@ that decision-level calibration requires calibrating the family rather than
 the sensors, with a conformal rule whose finite-sample level
 $\lfloor \alpha(n+1) \rfloor/(n+1)$ is exact under exchangeability with ties
 and whose executed-design deviation is measured (observed rates
-0.056 / 0.058 / 0.048 / 0.053 in a design that violates the premise); that the
+0.056 / 0.059 / 0.048 / 0.055 after the v1.3.7 JSD correction, in a design that
+violates the premise); that the
 asymmetric rule of artifact 1.2.0 had no such guarantee; that the quantum
 branch is an instance of the same lattice in which, class by class,
 provenance refines the semantic kernel on circuit-side interventions, algebra

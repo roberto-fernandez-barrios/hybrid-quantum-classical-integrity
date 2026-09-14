@@ -1,6 +1,10 @@
 # Threat-model card — Paper 1.5 / ATHENA-AEGIS
 
-Version: 3.3 (2026-09-09; terminology aligned in corrective release 1.3.4;
+Version: 3.4 (2026-09-14; release 1.3.9 documentation hygiene: every
+current-state rate below is the corrected v1.3.7 evidence recorded in
+`publication/RELEASE_STATUS.md`, and ATHENA terminology is aligned; superseded
+historical quantities such as 629/46/39 and the 0.053 rate are listed there only
+under *Historical*; 3.3 of 2026-09-09 aligned terminology in corrective release 1.3.4;
 artifact 1.3.2 audited reference semantics and
 gross/net trusted-cost distinction; 3.1 was the 1.3.1 reference taxonomy, P3 name and
 definition, trusted-cost decomposition, quantum kernel notions; version 3.0 of
@@ -67,7 +71,7 @@ tamper-evident only: a party controlling both the artifact and the verifier
 can replace the complete chain, so provider authentication and
 non-repudiation are outside the demonstrated claim.
 
-## Explicitly excluded capabilities (Paper 2.5 or other ATHENA components)
+## Explicitly excluded capabilities (subsequent operational work of the ATHENA-AEGIS subproject)
 
 - compromise of the operating system, Python runtime or verifier;
 - malicious provider identity, forged calibration/job metadata, key theft and
@@ -83,13 +87,13 @@ non-repudiation are outside the demonstrated claim.
 
 ## Information regimes and blind regions
 
-| Regime | Observes | Structural blind region demonstrated | Calibrated / exact status in the frozen design (conformal rule, 1.3.0) |
+| Regime | Observes | Structural blind region demonstrated | Calibrated / exact status in the frozen design (conformal rule; corrected v1.3.7 evidence) |
 |---|---|---|---|
-| `I_X` | features (multiset of rows) | any label-only change | conformal decision FPR 0.056; label path 0/3,600; cluster-preserving drift detected in 0.01–0.56 at matched strengths |
-| `I_XF` | features and fixed-model outputs | any label-only change | conformal FPR 0.058; label path 0/3,600; cluster-preserving drift 0.06–0.66 |
+| `I_X` | features (multiset of rows) | any label-only change | conformal decision FPR 0.056; label path 0/3,600; cluster-preserving drift detected in 0.01–0.57 at matched strengths |
+| `I_XF` | features and fixed-model outputs | any label-only change | conformal FPR 0.059; label path 0/3,600; cluster-preserving drift 0.05–0.65 |
 | `I_Ym` | label marginal | prior-preserving item-level relabeling; every feature-side change | FPR 0.048; zero containment; 5,450 residual-blind material cases at the structural endpoint |
-| `I_XFY` (batch) | multiset of item triples; Class-A statistical aggregate comparison against the clean same-item-set benchmark oracle, without item pairing | none for material label changes (Proposition 3); aligned response is 343/2,700 conformal and 1,183/2,700 union, while original frozen response is 11/2,617 conformal and 43/2,617 union | conformal FPR 0.053; benchmark protection is not deployed authentication |
-| `I_XFY*` (trusted, same-batch) | deployed-authenticated aggregate (B) and item-aligned (C) references | none | exact: 2,617/2,617 material label rows and every material adaptive row; 0 materially altered audit results served; 0 violations on 1,200 exact-zero rows; 629/1,200 near-null interruptions, including 85 gross exact blocks but only 39 net additional interruptions versus batch `I_XFY`/P2 |
+| `I_XFY` (batch) | multiset of item triples; Class-A statistical aggregate comparison against the clean same-item-set benchmark oracle, without item pairing | none for material label changes (Proposition 3); aligned response is 343/2,700 conformal and 1,183/2,700 union, while original frozen response is 11/2,617 conformal and 43/2,617 union | conformal FPR 0.055; benchmark protection is not deployed authentication |
+| `I_XFY*` (trusted, same-batch) | deployed-authenticated aggregate (B) and item-aligned (C) references | none | exact: 2,617/2,617 material label rows and every material adaptive row; 0 materially altered audit results served; 0 violations on 1,200 exact-zero rows; 617/1,200 near-null interruptions (532 statistical holds + 85 gross exact blocks), of which only 41 are net additional versus the 576 batch `I_XFY`/P2 interruptions (44 overlap) |
 | `I_Q` | circuit, kernel and execution evidence | class-dependent (Proposition 7): on circuit-side interventions hashes overreact to approved equivalence; on post-processing interventions algebra misses a PSD-preserving substitution of the observed kernel, which the circuit hash and the semantic probe cannot see either; outputs miss sub-decision changes; under finite-shot estimation exact equality is not an acceptance criterion | 165/165 cells |
 
 Reference profiles separate provenance (historical, benchmark-protected,
@@ -120,10 +124,10 @@ The contracts fail closed on their invariants; P2 is not fail-closed; P3
 fails closed on missing coverage only and guarantees no minimum detection
 power (where every boundary is covered it coincides with P2). Abstention
 conditioned on the validity of the calibration itself (out-of-support
-context) is outside this layer (Paper 2.5). The conformal rule's finite-sample
+context) is outside this layer (subsequent operational work of the ATHENA-AEGIS subproject). The conformal rule's finite-sample
 level (10/201 under exchangeability) is marginal; the executed design
-violates the premise and the observed rates (0.056 / 0.058 / 0.048 / 0.053)
-are reported as executed. PSD repair is containment for numerical validity,
+violates the premise and the observed rates (0.056 / 0.059 / 0.048 / 0.055
+after the v1.3.7 JSD correction) are reported as executed. PSD repair is containment for numerical validity,
 not proof that the original kernel was trustworthy. A raw hash mismatch is
 evidence for adjudication, not automatic proof of harmful semantics.
 
@@ -139,14 +143,15 @@ evidence for adjudication, not automatic proof of harmful semantics.
   authenticity (Proposition 6).
 - Per-sensor calibration does not calibrate the decision; the conformal family
   rule does, with a finite-sample level that is exact under exchangeability
-  (observed 0.048–0.058 in the executed, non-exchangeable design); the 1.2.0
+  (observed 0.048–0.059 in the executed, non-exchangeable design); the 1.2.0
   rule had a false guarantee and most of its excess was rule bias.
 - The count of materially altered audit results served (the CSV compatibility
   variable is `unsafe_allow`) is set by the information regime; “unsafe” here
   does not mean allowing a malicious network event. Only the trusted
-  same-batch regime serves none, at a measured near-null cost: 629/1,200
-  total, 85 gross exact-reference blocks, and 39 net additional interruptions
-  over batch `I_XFY`/P2 after 46 overlapping cases are removed.
+  same-batch regime serves none, at a measured near-null cost: 617/1,200
+  total (532 statistical holds + 85 gross exact-reference blocks), and 41 net
+  additional interruptions (3.42 percentage points) over the 576 batch
+  `I_XFY`/P2 interruptions after 44 overlapping cases are removed.
 - An adaptive attacker who preserves the cluster fingerprint reduces response against the declared
   calibrated batch-level sensors while keeping 83–91 % of the conclusion
   changes; only a reference closes that region.

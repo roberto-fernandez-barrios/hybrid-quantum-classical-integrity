@@ -1,9 +1,15 @@
 # ATHENA-AEGIS auditable HSaaS demonstrator and policy layer
 
+HSaaS is *Hybrid Software as a Service*, the ATHENA term for a composition of
+classical and quantum services that the customer perceives as one service. This
+demonstrator instantiates an integrity contract for that composition; it is not
+a deployed HSaaS.
+
 Status: complete local research prototype (four contracts, six scenarios)
 plus the information-aware calibrated policy layer of artifacts 1.2.0/1.3.0,
-evaluated offline on frozen outputs; deployment, authenticated provider
-records and QPU execution remain open (Paper 2.5).
+evaluated offline on frozen outputs (quantities below are the corrected v1.3.7
+evidence, release 1.3.9 presentation); deployment, authenticated provider
+records and QPU execution remain open (subsequent operational work of the ATHENA-AEGIS subproject).
 
 ## Purpose
 
@@ -104,18 +110,22 @@ the `hold` of the approved 256-shot emulator.
 over the five regimes offline on 24,000 policy rows derived from the frozen
 grid, with inferential independence at environment/split clusters (12,000 clean
 draws, 1,200 near-null shams, 10,800 interventions of which 7,008 change the
-reported balanced accuracy) and writes 27 tables with 12 fail-closed
-consistency checks; the results are summarised in
-`manuscript/paper15_v13_result_summary.md`. Key numbers (1.3.0, conformal
-rule): decision false-alarm rates 0.056 / 0.058 / 0.048 / 0.053 against
-0.125 / 0.203 / 0.048 / 0.259 (union); materially altered audit results
-served (internal variable `unsafe_allow`) are 4,496 / 4,365 / 7,008 /
-4,390 of 7,008 for the batch-level regimes under P2 and 0 for the trusted
-item-aligned regime, which however interrupts 629 of the 1,200 near-null
-synthetic controls. Its 85 exact-reference blocks are gross; 46 overlap batch
-`I_XFY`/P2 interruptions, leaving 39 net additional interruptions. The
-adversarial gate of 1.3.0
-(`build_q1_adversarial_evidence.py`) shows that P2 serves 959–1,328 of 3,418
+reported balanced accuracy at the structural-sensitivity endpoint) and writes 27
+tables with 12 fail-closed policy-evidence consistency checks; the frozen 1.3.0
+results are summarised in `manuscript/paper15_v13_result_summary.md`
+(historical record) and the corrected values in
+`manuscript/v137_jsd_label_geometry_result_summary.md`. Key numbers (conformal
+rule; corrected v1.3.7 JSD evidence): decision false-alarm rates 0.056 / 0.059 /
+0.048 / 0.055 against 0.123 / 0.201 / 0.048 / 0.257 (union); materially altered
+audit results served (internal variable `unsafe_allow`) are 4,496 / 4,368 /
+7,008 / 4,394 of 7,008 for the batch-level regimes under P2 and 0 for the
+trusted item-aligned regime, which however interrupts 617 of the 1,200
+near-null synthetic controls (532 statistical holds + 85 gross exact-reference
+blocks); 44 of the exact blocks overlap the 576 batch `I_XFY`/P2 interruptions,
+leaving 41 net additional interruptions (3.42 percentage points). On the label
+path the primary geometry-aligned response is 343/2,700 (conformal) and
+1,183/2,700 (union). The adversarial gate of 1.3.0
+(`build_q1_adversarial_evidence.py`) shows that P2 serves 938–1,317 of 3,418
 material rows of an attacker who preserves the batch-level fingerprint; the
 trusted regime blocks all of them.
 
@@ -125,4 +135,4 @@ The prototype and the policy layer are local processes over frozen outputs:
 no network authentication, signed provider record, persistence, incident
 response, scheduler binding or QPU identity. Context-conditioned calibration
 under non-stationarity, out-of-support abstention and recovery/fallback are
-Paper 2.5.
+subsequent operational work of the ATHENA-AEGIS subproject.

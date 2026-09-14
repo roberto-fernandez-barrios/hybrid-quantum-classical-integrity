@@ -43,10 +43,14 @@ needed for quick verification or full replay from public benchmark datasets.
 - A preregistered geometry-aligned sensitivity separates the clean-resample
   calibration geometry from same-item editing and preserves the matched
   control/adaptive ordering while retaining materiality.
-- The v1.3.8 editorial and traceability release promotes the published aligned
-  label response to the primary statistical interpretation, exposes the
-  existing without-KS ablation and recomputes presentation values from
-  manifested evidence without changing the structural theory or frozen design.
+- The v1.3.8 editorial and traceability release promoted the published aligned
+  label response to the primary statistical interpretation, exposed the
+  existing without-KS ablation and recomputed presentation values from
+  manifested evidence; the v1.3.9 documentation and presentation hygiene
+  release removes superseded quantities from reader-facing documents, derives
+  the policy-P3 presentation macros from the declared regime coverage and
+  names the Gate-A adaptive grid, P3 and HSaaS unambiguously, without changing
+  the structural theory or the frozen design.
 - The quantum path is a bounded simulator-based instantiation that separates
   semantic, estimated, and observed kernels without making a hardware claim.
 
@@ -56,21 +60,21 @@ needed for quick verification or full replay from public benchmark datasets.
 |---|---|
 | Paper | [PDF](output/pdf/paper15_tdsc_submission.pdf) |
 | Supplement | [PDF](output/pdf/paper15_tdsc_supplement.pdf) |
-| Current release | [Version 1.3.8](https://doi.org/10.5281/zenodo.22706167) |
-| Immutable predecessor | [Zenodo version 1.3.7](https://doi.org/10.5281/zenodo.22698329) |
+| Current release | [Version 1.3.9](https://doi.org/10.5281/zenodo.22550852) (version DOI recorded in `publication/DOI_STATUS.md` at publication) |
+| Immutable predecessor | [Zenodo version 1.3.8](https://doi.org/10.5281/zenodo.22706167) |
 | Version history | [Zenodo concept record](https://doi.org/10.5281/zenodo.22550852) |
-| Immutable release tag | `paper15-q1-v1.3.8` |
+| Immutable release tag | `paper15-q1-v1.3.9` |
 | Manuscript source | [`publication/tdsc/`](publication/tdsc/) |
 | Reproducibility guide | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
 
-Version `1.3.8` is a final editorial and traceability release. It promotes the
-already published geometry-aligned label response to the primary statistical
-interpretation, clarifies claim-relative evidence sufficiency, exposes the
-existing without-KS ablation, corrects release-status and draw-independence
-wording, and removes hard-coded presentation values in favor of manifested
-recomputation. No scientific observation, dataset, model, split, attack,
-calibration draw, theorem or prior evidence file is changed. Version `1.3.7`,
-its tag, DOI and every earlier release remain immutable.
+Version `1.3.9` is a documentation and presentation hygiene release. It removes
+stale current-state numbers from reader-facing documentation, corrects one
+unused generated macro inconsistency, clarifies Gate-A and P3 wording, expands
+ATHENA HSaaS terminology, and aligns presentation with the already published
+v1.3.8 evidence. No scientific observation, theorem, dataset, model, attack,
+calibration result, policy result, quantum result, or previous evidence file is
+changed. Version `1.3.8`, its tag, DOI and every earlier release remain
+immutable.
 
 ## Quick verification
 
@@ -135,9 +139,9 @@ measurements from a QPU or calibrated backend.
 
 Citation metadata is provided in [CITATION.cff](CITATION.cff).
 
-- Version: `1.3.8`
-- Version DOI: [10.5281/zenodo.22706167](https://doi.org/10.5281/zenodo.22706167)
-- Immutable predecessor DOI: [10.5281/zenodo.22698329](https://doi.org/10.5281/zenodo.22698329)
+- Version: `1.3.9`
+- Version DOI: recorded in `publication/DOI_STATUS.md` at publication
+- Immutable predecessor DOI: [10.5281/zenodo.22706167](https://doi.org/10.5281/zenodo.22706167)
 - Concept DOI: [10.5281/zenodo.22550852](https://doi.org/10.5281/zenodo.22550852)
 
 Use the version DOI when citing the exact published artifact. The concept DOI

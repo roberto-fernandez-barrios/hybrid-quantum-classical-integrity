@@ -18,12 +18,12 @@
   \pdfinfo{
     /Title (Supplementary Material for Observational Indistinguishability and Integrity Blind Regions in Hybrid Quantum-Classical Workflows)
     /Author (Roberto Fernandez-Barrios; Iker Pastor-Lopez; Amaia Pikatza-Huerga; Pablo Garcia Bringas)
-    /Subject (Standalone supplementary material for the IEEE TDSC submission)
+    /Subject (Standalone supplementary material for the IEEE TDSC submission, release v1.3.9)
     /Keywords (integrity auditing; observational indistinguishability; hybrid quantum-classical workflows; supplementary material)
   }
 \fi
 
-% Supplement layout (release v1.3.8): dense full-width result tables use top
+% Supplement layout (release v1.3.9): dense full-width result tables use top
 % placement so that explanatory text can continue below them instead of
 % producing sparse float-only pages. The main article remains unchanged.
 \renewcommand{\topfraction}{0.92}
@@ -74,8 +74,9 @@ preregistered geometry-aligned sensitivity analysis relating clean-resample
 calibration to same-item intervention scoring. It changes no dataset, model
 family, kernel, feature map, hyperparameter search, threat class, formal
 theorem or primary structural experiment. It adds no QPU,
-calibrated-noise, scheduling, provider-security, multi-tenancy, deployed
-runtime-service or operational Fleet Management evidence. The exact claims
+calibrated-noise, scheduling, provider-security, multi-tenancy or deployed
+runtime-service evidence and none on the ATHENA fleet-management case study
+(WP5), all subsequent operational work of the ATHENA-AEGIS subproject. The exact claims
 remain bounded to data-to-evaluation interventions, ideal-statevector quantum
 kernels, controlled binomial shot emulation, offline policy evaluation on
 frozen outputs and a local executable contract.
@@ -702,7 +703,7 @@ Shot estimator 1,024 & 0.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.20 \\
   \label{fig:quantum}
 \end{figure}
 
-All nine frozen acceptance checks pass: 165 design cells are present; clean evidence
+All nine quantum-gate acceptance checks pass: 165 design cells are present; clean evidence
 is invariant; benign transpilation and the common-unitary rewrite alter
 provenance but preserve semantic kernels and outputs; every data-dependent
 circuit mutation changes the semantic kernel; symmetry and diagonal sensors
@@ -731,7 +732,7 @@ SHA-256 chain: later modification is detectable, but the chain is not signed
 and does not authenticate a provider. The contracts fail closed on their
 invariants: all passes yield \texttt{allow}; at least one review and no
 failure yields \texttt{hold}; any failure yields \texttt{block}. Six
-prespecified scenarios and all six chains pass eight strict acceptance checks
+prespecified scenarios and all six chains pass the eight prototype acceptance checks
 in the frozen artifact. The policy layer composes with these contracts by the
 maximum in the lattice; the composition over the six frozen envelopes is
 Table~\ref{tab:s-composition}, where an exact violation is derived from the
@@ -771,7 +772,7 @@ item-aligned auditor compares the same items against trusted references with
 an exact-zero null. In E1 ($n=256$) each pool half holds 322 rows, so the
 draws overlap almost entirely and E1 rates are indicative only.
 
-\textbf{Results.} All 240 runs completed (14/14 acceptance checks).
+\textbf{Results.} All 240 runs completed (14/14 Gate-N acceptance checks).
 Table~\ref{tab:s-fpr} reports the pooled per-sensor false-alarm rates
 (0.029--0.069 against the nominal 0.05) and the uncorrected regime unions;
 Table~\ref{tab:s-fpr-env} the environment dependence; Table~\ref{tab:s-detection}
@@ -862,8 +863,10 @@ records that the family rule executed in 1.2.0 was asymmetric and that its
 stated level was false (Proposition~5(c)), adopts the conformal rule of
 Proposition~5(b), fixes the expectations before regeneration, and discloses
 that a diagnostic computation of the conformal rule had been seen during the
-review that found the defect (pooled rates 0.056 / 0.058 / 0.048 / 0.053,
-which the regeneration reproduces exactly). Both gates were regenerated from
+review that found the defect (pooled rates 0.056 / 0.058 / 0.048 / 0.053 under
+the pre-correction JSD sensor, reproduced exactly by the 1.3.0 regeneration and
+corrected in Section~\ref{sec:v137-closure} to \FprFamilyIX{} /
+\FprFamilyIXF{} / \FprFamilyIYm{} / \FprFamilyIXFY{}). Both gates were regenerated from
 the same frozen outputs; the 1.2.0 numbers are retained as comparison
 columns and are used for no claim.
 
@@ -933,7 +936,7 @@ the conformal-rule policy under the asymmetric comparison and adopted rules,
 Table~\ref{tab:s-policy-tau} the materiality sensitivity and
 Table~\ref{tab:s-policy-family} the materially altered audit results served
 by mechanism under P2. The
-five consistency checks D1--D5 (serve-always allows every material
+five Gate-D consistency checks D1--D5 (serve-always allows every material
 observation; structural blindness is reproduced by the decisions; the
 trusted regime blocks every material label row and every exact violation;
 decisions are total and deterministic; the composition reproduces the frozen
@@ -1211,8 +1214,10 @@ and expected outputs. Every v1.3.5, v1.3.6 and v1.3.7 evidence file remains
 byte-identical to its tagged release. Version 1.3.7 added only the separate
 \path{evidence/jsd_correction} and
 \path{evidence/label_geometry_sensitivity} trees under version DOI
-10.5281/zenodo.22698329. Version 1.3.8 is presentation/traceability-only and
-has DOI 10.5281/zenodo.22706167 under concept DOI 10.5281/zenodo.22550852. The clean
+10.5281/zenodo.22698329. Version 1.3.8 (DOI 10.5281/zenodo.22706167) is
+presentation-only; version 1.3.9 is a documentation and
+presentation hygiene release archived under concept DOI 10.5281/zenodo.22550852
+(version DOI recorded in the artifact metadata). The clean
 balanced-accuracy table is a presentation-only
 summary derived from frozen evidence. Source code is licensed under
 Apache-2.0, derived evidence, figures and
@@ -1280,6 +1285,7 @@ attacker model and no other. It provides no evidence about QPU security,
 calibrated device noise, scheduling, provider integrity or attestation,
 multi-tenancy, side channels, production readiness, deployed runtime
 services, non-repudiation, persistence, incident handling, recovery under
-non-stationarity, or operational Fleet Management.
+non-stationarity, or the ATHENA fleet-management case study (WP5), which
+belongs to subsequent operational work of the ATHENA-AEGIS subproject.
 
 \end{document}

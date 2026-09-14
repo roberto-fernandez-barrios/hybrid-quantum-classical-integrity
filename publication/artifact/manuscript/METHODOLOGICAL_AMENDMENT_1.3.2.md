@@ -1,3 +1,11 @@
+> **HISTORICAL / SUPERSEDED QUANTITIES (release 1.3.2 record).** The trusted-cost
+> numbers quoted below (85 gross exact blocks; 46 overlapping; 39 net additional;
+> 3.25 percentage points) are the historical v1.3.2/v1.3.6 values under the
+> pre-correction JSD sensor. The current corrected values (85; 44; 41; 3.42
+> percentage points; trusted total 617 of 1,200) are recorded in
+> `publication/RELEASE_STATUS.md`. The audit of reference semantics in this
+> document is unchanged and remains current.
+
 # Methodological amendment 1.3.2 — audited reference semantics
 
 ## Scope and decision

@@ -3,6 +3,28 @@
 Scientific releases are preserved by their Git tags and Zenodo records. This
 file summarizes public release history; implementation detail remains in Git.
 
+## 1.3.9 — 2026-09-14
+
+- Documentation and presentation hygiene only: removed superseded historical
+  quantities (629/46/39, 3.25 pp, 0.053-rate quads, 4,365/4,390, 28–39 %) from
+  current reader-facing documents or marked the documents that keep them as
+  historical records, and added a fail-closed documentation consistency gate.
+- Derived the policy-P3 presentation macros from the declared regime coverage
+  (P3 coincides with P2 where every mandatory boundary is covered), which
+  corrects the unused generated macro `\ContainFiveStrictIXFY` from 1.00 to
+  0.66 with a regression test; marked P3 abstention cells in Table 2 as
+  abstention by construction rather than a false-action rate.
+- Attributed the 27–39 % served fractions to the Gate-A adaptive grid, made
+  the P3 definition sentence grammatical, expanded HSaaS as Hybrid Software as
+  a Service, named the ATHENA fleet-management case study (WP5) and the
+  subproject's subsequent operational work, introduced gate names on first
+  use, gave every check counter an explicit subject, and named calibration
+  rules by construction in the figure legends.
+- Re-verified two bibliography entries against primary editorial sources on
+  2026-09-14 (`publication/tdsc/reference_audit_v1.3.9.csv`).
+- Changed no scientific observation, theorem, dataset, model, attack,
+  calibration result, policy result, quantum result or previous evidence file.
+
 ## 1.3.8 — 2026-09-11
 
 - Reframed the already published geometry-aligned label response as the primary

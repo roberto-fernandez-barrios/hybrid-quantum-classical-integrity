@@ -1,5 +1,5 @@
 \begin{table}[!t]
-\caption{Offline decisions on 10,800 unchanged frozen interventions (7,008 material at the structural-sensitivity endpoint; $\tau=0.05$ is in the supplement). P1 is union, P2 conformal and P3 abstains on missing sensor coverage. Batch FPR uses 12,000 clean draws from evaluation pools disjoint from calibration pools; draws within a pool may overlap. The starred exact-zero check uses 1,200 rows and is a different estimand. Benign is interruption of 1,200 near-null controls; served counts are altered audit results, not operational events.}
+\caption{Offline decisions on 10,800 unchanged frozen interventions (7,008 conclusion-changing at the structural-sensitivity endpoint $\tau\to0^{+}$; $\tau=0.05$ is in the supplement). P1 is union, P2 conformal and P3 abstains on missing sensor coverage. Batch FPR uses 12,000 clean draws from evaluation pools disjoint from calibration pools; draws within a pool may overlap. The starred exact-zero check uses 1,200 rows and is a different estimand. $^{\ddagger}$P3 holds every row of a regime whose mandatory label or prediction boundary has no declared coverage; that cell is abstention by construction, not a detector false-action rate. Benign is interruption of 1,200 near-null controls; served counts are altered audit results, not operational events.}
 \label{tab:policy}
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -8,15 +8,15 @@ Regime & Policy & FPR/check & Benign & Served & Contain. & Blind \\
 \midrule
 $\mathcal I_X$ & P1 union & 0.123 & 0.75 & 4,429 & 0.37 & 2,617 \\
 $\mathcal I_X$ & P2 conf. & 0.056 & 0.54 & 4,496 & 0.36 & 2,617 \\
-$\mathcal I_X$ & P3 abst. & 1.000 & 1.00 & 0 & 1.00 & 2,617 \\
+$\mathcal I_X$ & P3 abst. & n/a$^{\ddagger}$ & 1.00 & 0 & 1.00 & 2,617 \\
 \addlinespace[1pt]
 $\mathcal I_{XF}$ & P1 union & 0.201 & 0.75 & 4,233 & 0.40 & 2,617 \\
 $\mathcal I_{XF}$ & P2 conf. & 0.059 & 0.50 & 4,368 & 0.38 & 2,617 \\
-$\mathcal I_{XF}$ & P3 abst. & 1.000 & 1.00 & 0 & 1.00 & 2,617 \\
+$\mathcal I_{XF}$ & P3 abst. & n/a$^{\ddagger}$ & 1.00 & 0 & 1.00 & 2,617 \\
 \addlinespace[1pt]
 $\mathcal I_{Y_m}$ & P1 union & 0.048 & 0.00 & 7,008 & 0.00 & 5,450 \\
 $\mathcal I_{Y_m}$ & P2 conf. & 0.048 & 0.00 & 7,008 & 0.00 & 5,450 \\
-$\mathcal I_{Y_m}$ & P3 abst. & 1.000 & 1.00 & 0 & 1.00 & 5,450 \\
+$\mathcal I_{Y_m}$ & P3 abst. & n/a$^{\ddagger}$ & 1.00 & 0 & 1.00 & 5,450 \\
 \addlinespace[1pt]
 $\mathcal I_{XFY}$ & P1 union & 0.257 & 0.75 & 4,182 & 0.40 & 0 \\
 $\mathcal I_{XFY}$ & P2 conf. & 0.055 & 0.48 & 4,394 & 0.37 & 0 \\

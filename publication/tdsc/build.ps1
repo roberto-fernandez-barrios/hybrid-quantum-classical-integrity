@@ -5,8 +5,8 @@ $pdfDir = Join-Path $repoRoot 'output\pdf'
 $previousSourceDateEpoch = $env:SOURCE_DATE_EPOCH
 $previousForceSourceDate = $env:FORCE_SOURCE_DATE
 if ([string]::IsNullOrWhiteSpace($env:SOURCE_DATE_EPOCH)) {
-    # Fixed final editorial-release epoch: 2026-09-11T00:00:00Z.
-    $env:SOURCE_DATE_EPOCH = '1789084800'
+    # Fixed documentation-hygiene-release epoch: 2026-09-14T00:00:00Z.
+    $env:SOURCE_DATE_EPOCH = '1789344000'
 }
 $env:FORCE_SOURCE_DATE = '1'
 

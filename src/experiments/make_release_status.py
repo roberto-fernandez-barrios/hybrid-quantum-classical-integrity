@@ -154,7 +154,7 @@ def render(status: dict[str, object]) -> str:
     lines.extend(
         [
             "",
-            "## Current v1.3.7/v1.3.8 corrected quantities",
+            "## Current corrected quantities (v1.3.7 evidence; unchanged in v1.3.8 and v1.3.9)",
             "",
             "Derived from the manifested corrected-policy evidence and validated against `headline_delta.csv`.",
             "",

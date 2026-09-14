@@ -1,4 +1,4 @@
-# Claim-to-evidence traceability (release 1.3.8; evidence unchanged)
+# Claim-to-evidence traceability (release 1.3.9; evidence unchanged)
 
 This map links the manuscript claims to the published evidence. "Exact"
 denotes a consequence of the declared view and construction; "empirical"
@@ -16,7 +16,12 @@ scientific evidence. Release 1.3.7 changes no structural theorem; it corrects
 JSD-dependent statistical evidence and adds the label-geometry sensitivity in
 separate manifested directories. Release 1.3.8 changes only narrative,
 presentation and traceability: aligned label response is the primary
-statistical interpretation, while every evidence tree remains unchanged. A
+statistical interpretation, while every evidence tree remains unchanged.
+Release 1.3.9 is documentation and presentation hygiene: it removes superseded
+quantities from current reader-facing documents, derives the policy-P3
+presentation macros from the declared regime coverage, and names the Gate-A
+adaptive grid, P3 and HSaaS unambiguously; every evidence tree remains
+unchanged. A
 clean-performance table is a presentation-only summary
 derived from frozen rows. The reference audit and permanent guards cover all
 bibliography keys.
@@ -50,6 +55,9 @@ bibliography keys.
 | The secondary ZZ-minus-SVC profile is direction-stable but scaler- and headroom-dependent (supplement) | Secondary sensitivity | `evidence/reinforcement/prep_ablation_paired_zz_minus_svc.csv`, `tuned_paired_zz_minus_svc.csv`; `expansion_paired_zz_minus_svc_clustered.csv` | Split-cluster intervals; label-path invariance re-verified in every configuration |
 | Trusted `I_XFY` feature coverage is calibrated while prediction and label coverage are exact | Frozen-derived coverage metadata | `evidence/policy/policy_regime_coverage.csv` | Verifier and regression test require calibrated/exact/exact; manifest and global hashes bind the corrected CSV |
 | Artifact files and counts have not changed silently | Integrity of released evidence | `publication/artifact/ARTIFACT_MANIFEST.sha256` plus eleven embedded manifests | `verify_publication_artifact` recomputes hashes, shapes and primary counts; `publication/RELEASE_STATUS.md` records the counts |
+
+| The policy-P3 presentation macros (`\ContainFiveStrict*`) are derived from the declared regime coverage: P3 coincides with P2 in `I_XFY`, where every mandatory boundary is covered, and abstains by construction elsewhere | Generated presentation (release 1.3.9) | `src/experiments/make_v137_tables.py` (`_policy_interrupts`); `src/hsaas/policy.py`; `evidence/policy/policy_regime_coverage.csv` | `tests/test_v139_documentation_hygiene.py` recomputes the τ=0.05 containment of every batch policy from `jsd_corrected_observations.csv` with the policy decision function |
+| Current reader-facing documents quote only the corrected v1.3.7 quantities; version-stamped historical records carry a HISTORICAL/SUPERSEDED marker; artifact snapshots equal their sources | Documentation (release 1.3.9) | `manuscript/THREAT_MODEL_CARD.md`, `manuscript/ADVERSARY_MODEL.md`, `manuscript/HSaaS_DEMONSTRATOR.md`, `publication/RELEASE_STATUS.md` | `tests/test_v139_documentation_hygiene.py` (sentence-level stale-quantity scan, marker check, snapshot equality) |
 
 ## Claims intentionally unsupported
 

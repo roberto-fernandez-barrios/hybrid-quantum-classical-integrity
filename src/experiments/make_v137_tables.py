@@ -1,4 +1,9 @@
-"""Generate v1.3.8 presentation tables from manifested v1.3.7 evidence."""
+"""Generate presentation tables from manifested v1.3.7 evidence (release 1.3.9 presentation).
+
+Release 1.3.9 derives every policy-P3 macro from the declared regime coverage of
+``src.hsaas.policy`` instead of assuming that P3 always abstains: P3 coincides
+with P2 in every regime whose mandatory boundaries are all covered.
+"""
 
 from __future__ import annotations
 
@@ -10,6 +15,7 @@ from typing import Any
 import pandas as pd
 
 from src.experiments.build_v135_geometry_sensitivity import _gate_a_summary
+from src.hsaas.policy import REGIMES as POLICY_REGIMES, unverified_boundaries
 
 
 FEATURE_SENSORS = (
@@ -296,6 +302,28 @@ def _gate_f_table(
     return "\n".join(lines)
 
 
+def _policy_interrupts(core: pd.DataFrame, regime: str, name: str) -> pd.Series:
+    """Boolean interruption (hold) vector of a batch-level policy on the frozen core rows.
+
+    P1 interrupts on the union rule and P2 on the conformal family rule. P3 is
+    the sensor-coverage-complete policy of ``src.hsaas.policy``: it interrupts
+    exactly as P2 and, in addition, abstains on every row of a regime that
+    leaves a mandatory boundary without declared coverage. The abstention is
+    therefore derived from the declared regime coverage, not assumed.
+    """
+
+    if name == "union_uncalibrated":
+        return core[f"fire_union__{regime}"].astype(bool)
+    family = core[f"fire_family__{regime}"].astype(bool)
+    if name == "family_calibrated":
+        return family
+    if name == "family_calibrated_strict":
+        if unverified_boundaries(POLICY_REGIMES[regime]):
+            return pd.Series(True, index=core.index)
+        return family
+    raise ValueError(f"unknown batch policy {name!r}")
+
+
 def _policy_row(policy: pd.DataFrame, regime: str, name: str, *, family_rule: str = "conformal") -> pd.Series:
     row = policy[
         (policy["geometry"] == "primary_v137_corrected_jsd")
@@ -354,8 +382,12 @@ def _main_policy_table(policy: pd.DataFrame) -> str:
             rec = _policy_row(policy, regime, name)
             label = "P2/P3 (exact)" if regime == "I_XFY_trusted" else POLICY_SHORT[name]
             containment = int(rec["material_held_or_blocked"]) / int(rec["n_material"])
+            abstains = name == "family_calibrated_strict" and bool(unverified_boundaries(POLICY_REGIMES[regime]))
+            # A regime that leaves a mandatory boundary uncovered is held by P3 on every
+            # row by construction; that column is not a detector false-action rate.
+            fpr_cell = r"n/a$^{\ddagger}$" if abstains else f"{float(rec['decision_fpr']):.3f}"
             rows.append(
-                f"{REGIME_LABELS[regime]} & {label} & {float(rec['decision_fpr']):.3f} & "
+                f"{REGIME_LABELS[regime]} & {label} & {fpr_cell} & "
                 f"{float(rec['benign_interruption_rate']):.2f} & {int(rec['unsafe_allow']):,} & "
                 f"{containment:.2f} & {blind[regime]:,} \\\\"
             )
@@ -363,7 +395,7 @@ def _main_policy_table(policy: pd.DataFrame) -> str:
             rows.append(r"\addlinespace[1pt]")
     lines = [
         r"\begin{table}[!t]",
-        r"\caption{Offline decisions on 10,800 unchanged frozen interventions (7,008 material at the structural-sensitivity endpoint; $\tau=0.05$ is in the supplement). P1 is union, P2 conformal and P3 abstains on missing sensor coverage. Batch FPR uses 12,000 clean draws from evaluation pools disjoint from calibration pools; draws within a pool may overlap. The starred exact-zero check uses 1,200 rows and is a different estimand. Benign is interruption of 1,200 near-null controls; served counts are altered audit results, not operational events.}",
+        r"\caption{Offline decisions on 10,800 unchanged frozen interventions (7,008 conclusion-changing at the structural-sensitivity endpoint $\tau\to0^{+}$; $\tau=0.05$ is in the supplement). P1 is union, P2 conformal and P3 abstains on missing sensor coverage. Batch FPR uses 12,000 clean draws from evaluation pools disjoint from calibration pools; draws within a pool may overlap. The starred exact-zero check uses 1,200 rows and is a different estimand. $^{\ddagger}$P3 holds every row of a regime whose mandatory label or prediction boundary has no declared coverage; that cell is abstention by construction, not a detector false-action rate. Benign is interruption of 1,200 near-null controls; served counts are altered audit results, not operational events.}",
         r"\label{tab:policy}", r"\centering\scriptsize\setlength{\tabcolsep}{2pt}",
         r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule",
         r"Regime & Policy & FPR/check & Benign & Served & Contain. & Blind \\", r"\midrule",
@@ -597,12 +629,7 @@ def _correction_macros(
                 ]
             )
             if regime in BATCH_REGIMES:
-                if name == "union_uncalibrated":
-                    fire = core[f"fire_union__{regime}"].astype(bool)
-                elif name == "family_calibrated":
-                    fire = core[f"fire_family__{regime}"].astype(bool)
-                else:
-                    fire = pd.Series(True, index=core.index)
+                fire = _policy_interrupts(core, regime, name)
                 material_five = pd.to_numeric(core["delta_bal_acc"]).abs() > 0.05
                 contain_five = int((fire & material_five).sum()) / int(material_five.sum())
                 lines.append(_renew(f"ContainFive{prefix}{key}", f"{contain_five:.2f}"))
